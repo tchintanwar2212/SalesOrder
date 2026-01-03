@@ -17,6 +17,8 @@ Public Class DatabaseCreation
 
     Public Function CreateTables() As Boolean
 
+
+
         'objMain.objUtilities.AddAlphaField("ORDR", "VSPABCD", "ABCD", 5)
         'objMain.objUtilities.AddAlphaField("OUSR", "VSPUSERA", "User Access", 3, "No,Yes", "No,Yes", "No")
         objMain.CreatConvertToBase64UDO()
@@ -58,8 +60,8 @@ Public Class DatabaseCreation
                 'Close DB Script
                 objUtilities.AddDataToNoObjectTable("VSPSISCOLDBCONF", DBCode, DBName, "U_Version", Version)
 
-            objMain.objApplication.StatusBar.SetText("Your Database has now been upgraded to Version " + Version + ".", SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Success)
-        End If
+                objMain.objApplication.StatusBar.SetText("Your Database has now been upgraded to Version " + Version + ".", SAPbouiCOM.BoMessageTime.bmt_Short, SAPbouiCOM.BoStatusBarMessageType.smt_Success)
+            End If
 
         Catch ex As Exception
             MessageBox.Show(ex.Message)
