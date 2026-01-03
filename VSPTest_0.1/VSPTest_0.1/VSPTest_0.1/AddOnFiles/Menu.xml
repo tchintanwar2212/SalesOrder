@@ -1,0 +1,17 @@
+<Application>
+  <Menus>
+    <action type="add">
+      <!--<Menu UniqueID="VSP_FLT_SETUP" Type="2" String="SISCOL" Position="0" FatherUID="43535" Enabled="1" Checked="0">-->
+
+      <Menu UniqueID="Test_VSPSALES" Type="1" String="SaleT" Position="21" FatherUID="43545" Enabled="1" Checked="0">
+      
+        <Menus>
+          <action type="add">
+
+
+          </action>
+        </Menus>
+      </Menu>
+    </action>
+  </Menus>
+</Application>

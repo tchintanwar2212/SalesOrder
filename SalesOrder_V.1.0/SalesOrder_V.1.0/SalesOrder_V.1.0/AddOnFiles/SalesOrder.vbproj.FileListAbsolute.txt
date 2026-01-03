@@ -1,0 +1,14 @@
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\SalesOrder.Resources.resources
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\SalesOrder.vbproj.GenerateResource.cache
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\SalesOrder.vbproj.CoreCompileInputs.cache
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\bin\Debug\SalesOrder.exe.config
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\bin\Debug\SalesOrder.exe
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\bin\Debug\SalesOrder.pdb
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\bin\Debug\SalesOrder.xml
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\Interop.SAPbobsCOM.dll
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\Interop.SAPbouiCOM.dll
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\SalesOrder.vbproj.ResolveComReference.cache
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\SalesOrder.exe
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\SalesOrder.xml
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\SalesOrder.pdb
+E:\C#ORVB\Practice\SalesOrder\SalesOrder\obj\Debug\SalesOrder.vbprojAssemblyReference.cache

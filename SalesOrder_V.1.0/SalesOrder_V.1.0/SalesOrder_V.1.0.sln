@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "SalesOrder_V.1.0", "SalesOrder_V.1.0\SalesOrder_V.1.0.vbproj", "{259449B2-23AA-44D1-BE05-6A544B3B81EE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{259449B2-23AA-44D1-BE05-6A544B3B81EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{259449B2-23AA-44D1-BE05-6A544B3B81EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{259449B2-23AA-44D1-BE05-6A544B3B81EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{259449B2-23AA-44D1-BE05-6A544B3B81EE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
