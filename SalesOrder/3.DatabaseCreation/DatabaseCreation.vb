@@ -4,9 +4,9 @@ Public Class DatabaseCreation
 
 #Region "Declaration"
     Private objUtilities As Utilities
-    Dim DBCode As String = "v0.1"
-    Dim DBName As String = "v0.1"
-    Dim Version As String = "v0.1"
+    Dim DBCode As String = "v0.3"
+    Dim DBName As String = "v0.3"
+    Dim Version As String = "v0.3"
 #End Region
 
 #Region "DB Creation Main"
@@ -23,6 +23,7 @@ Public Class DatabaseCreation
         'objMain.objUtilities.AddAlphaField("OUSR", "VSPUSERA", "User Access", 3, "No,Yes", "No,Yes", "No")
         objMain.CreatConvertToBase64UDO()
         Me.ConvertBaseFields()
+        Me.Category()
         Try
             objUtilities.CreateTable("VSPSISCOLDBCONF", "VSP_DBCONFIG(PRODSEION) TABLE", SAPbobsCOM.BoUTBTableType.bott_NoObject)
             objUtilities.AddAlphaField("@VSPSISCOLDBCONF", "VERSION", "VERSION", 20)
@@ -56,6 +57,9 @@ Public Class DatabaseCreation
                 Me.Browsebutton()
                 objMain.Browsebutton()
 
+                Me.ConsultationFee()
+                objMain.CreateConsultationFeeUDO()
+
                 ' --------------------------------------------------------------------------------------
                 'Close DB Script
                 objUtilities.AddDataToNoObjectTable("VSPSISCOLDBCONF", DBCode, DBName, "U_Version", Version)
@@ -75,12 +79,37 @@ Public Class DatabaseCreation
 #Region "Create Tables"
 
 
+    Sub Category()
+        objMain.objUtilities.CreateTable("VSPCATEG", "Category Table", SAPbobsCOM.BoUTBTableType.bott_NoObject)
+        objMain.objUtilities.AddAlphaField("@VSPCATEG", "VSPCATGY", "Categories", 150)
+        objMain.objUtilities.AddAlphaField("@VSPCATEG", "VSPAMT", "Amount", 150)
+    End Sub
+
     Sub Browsebutton()
         objMain.objUtilities.CreateTable("VSPBROWSE", "Browse button", SAPbobsCOM.BoUTBTableType.bott_Document)
         objMain.objUtilities.AddAlphaField("@VSPBROWSE", "VSPFILNM", "File Name", 250)
         objMain.objUtilities.AddAlphaField("@VSPBROWSE", "VSPFILPT", "File Path", 250)
 
     End Sub
+
+
+    Sub ConsultationFee()
+        objMain.objUtilities.CreateTable("VSPCFEE", "Consultation Fee", SAPbobsCOM.BoUTBTableType.bott_Document)
+        objMain.objUtilities.AddAlphaField("@VSPCFEE", "VSPCRDNM", "CardName", 250)
+        objMain.objUtilities.AddAlphaField("@VSPCFEE", "VSPCRDCD", "CardCode", 100)
+        objMain.objUtilities.AddAlphaField("@VSPCFEE", "VSPCATGY", "Categoery", 50)
+        objMain.objUtilities.AddAlphaField("@VSPCFEE", "VSPAMT", "Amount", 50)
+        objMain.objUtilities.AddAlphaField("@VSPCFEE", "VSPSERES", "Series", 50)
+        objMain.objUtilities.AddDateField("@VSPCFEE", "VSPDOCDT", "DocDate", SAPbobsCOM.BoFldSubTypes.st_None)
+        objMain.objUtilities.AddAlphaField("@VSPCFEE", "VSPPAYST", "Payment Status", 50)
+        objMain.objUtilities.AddAlphaField("@VSPCFEE", "VSPSODOC", "Sales Order DocNo", 50)
+
+
+    End Sub
+
+
+
+
     Sub SalesTable()
         objMain.objUtilities.CreateTable("VSPSALE", "Sale", SAPbobsCOM.BoUTBTableType.bott_Document)
         objMain.objUtilities.AddAlphaField("@VSPSALE", "VSPCRDCD", "CardCode", 50)

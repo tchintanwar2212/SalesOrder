@@ -82,6 +82,8 @@
     <Compile Include="4.BusinessClasses\ARInvoice.vb" />
     <Compile Include="4.BusinessClasses\ClsBatchConfig.vb" />
     <Compile Include="4.BusinessClasses\ClsBrowseButton.vb" />
+    <Compile Include="4.BusinessClasses\ClsCategory.vb" />
+    <Compile Include="4.BusinessClasses\ClsConsultationFee.vb" />
     <Compile Include="4.BusinessClasses\ClsDropDwnCofigScrn.vb" />
     <Compile Include="4.BusinessClasses\ClsManufaturerMaster.vb" />
     <Compile Include="4.BusinessClasses\ClsSales.vb" />
@@ -107,6 +109,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="5.XML\ConsultationFee.xml" />
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
@@ -154,6 +157,7 @@
     <EmbeddedResource Include="5.XML\ManufacturerMaster.xml" />
     <EmbeddedResource Include="5.XML\BrowseButton.xml" />
     <EmbeddedResource Include="5.XML\Converter.xml" />
+    <EmbeddedResource Include="5.XML\Category.xml" />
     <Content Include="5.XML\ProductionPlanningScreen.xml" />
     <EmbeddedResource Include="5.XML\SalesOrder.xml" />
     <EmbeddedResource Include="5.XML\Week_Ending.xml" />

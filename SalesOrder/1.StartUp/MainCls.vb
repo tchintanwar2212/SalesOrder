@@ -45,6 +45,8 @@ Public Class MainCls
     Dim objClsSalesorder As ClsSalesOrderSS
     Dim objSalesOrder As SalesOrderss
     Public objConvertToBase As ConvertToBase
+    Public objClsConsultationFee As ClsConsultationFee
+    Public objClsCategory As ClsCategory
 
     'Addon Files
 
@@ -112,7 +114,8 @@ Public Class MainCls
         objClsSalesorder = New ClsSalesOrderSS
         objSalesOrder = New SalesOrderss
         objConvertToBase = New ConvertToBase
-
+        objClsConsultationFee = New ClsConsultationFee
+        objClsCategory = New ClsCategory
     End Sub
 #End Region
 
@@ -174,6 +177,15 @@ Public Class MainCls
             Dim findAlphaNDescription = New String(,) {{"DocNum", "DocNum"}}
             Me.registerUDO("VSPOBROWS", "Browse button Objects", SAPbobsCOM.BoUDOObjType.boud_Document, findAlphaNDescription, "VSPBROWSE")
             findAlphaNDescription = Nothing
+        End If
+    End Sub
+
+
+    Public Sub CreateConsultationFeeUDO()
+        If Not Me.UDOExists("VSPOCFEE") Then
+            Dim findAliasNDescription = New String(,) {{"DocNum", "DocNum"}}
+            Me.registerUDO("VSPOCFEE", "ConsultationFeeUDO", SAPbobsCOM.BoUDOObjType.boud_Document, findAliasNDescription, "VSPCFEE")
+            findAliasNDescription = Nothing
         End If
     End Sub
 #End Region
@@ -389,6 +401,9 @@ Public Class MainCls
                 Case "VSPCONVERT_FORM"
                     objConvertToBase.ItemEvent(FormUID, pVal, BubbleEvent)
 
+                Case "VSPCFEE_Form"
+                    objClsConsultationFee.ItemEvent(FormUID, pVal, BubbleEvent)
+
                 Case "133"
                     objAR.ItemEvent(FormUID, pVal, BubbleEvent)
 
@@ -398,6 +413,8 @@ Public Class MainCls
 
                 Case "VSPBROWSE_FORM"
                     objClsBrowseButton.ItemEvent(FormUID, pVal, BubbleEvent)
+                Case "VSPCATEGORY_FORM"
+                    objClsCategory.ItemEvent(FormUID, pVal, BubbleEvent)
 
                     'Case "VSPPRDPLN_Form"
                     '    objProductionPlanningScreen.ItemEvent(FormUID, pVal, BubbleEvent)
@@ -424,11 +441,7 @@ Public Class MainCls
                 Case "Test_VSPLISTOFG3"
                     objListOfGthreeCat.MenuEvent(pVal, BubbleEvent)
 
-                Case "1282"
-                    objform = objMain.objApplication.Forms.ActiveForm
-                    If objform.TypeEx = "VSPSALES_FORM" Then
-                        objClsSales.MenuEvent(pVal, BubbleEvent)
-                    End If
+
 
                 Case "VSP_OPT_DDCS"
                     objDropDwnCofigScrn.MenuEvent(pVal, BubbleEvent)
@@ -447,6 +460,21 @@ Public Class MainCls
 
                 Case "VSP_CONVERT"
                     objConvertToBase.MenuEvent(pVal, BubbleEvent)
+
+                Case "VSPCFEE"
+                    objClsConsultationFee.MenuEvent(pVal, BubbleEvent)
+
+                Case "1282"
+                    objform = objMain.objApplication.Forms.ActiveForm
+                    If objform.TypeEx = "VSPSALES_FORM" Then
+                        objClsSales.MenuEvent(pVal, BubbleEvent)
+                    ElseIf objform.TypeEx = "VSPCFEE_Form" Then
+                        objClsConsultationFee.MenuEvent(pVal, BubbleEvent)
+                    End If
+
+                Case "VSPCATGY"
+                    objClsCategory.MenuEvent(pVal, BubbleEvent)
+
 
 
             End Select
